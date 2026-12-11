@@ -59,7 +59,7 @@ ZeroWaste is an intelligent food management application designed to help users r
 ### Frontend
 - Angular
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 ### 1. Clone the repository
 
