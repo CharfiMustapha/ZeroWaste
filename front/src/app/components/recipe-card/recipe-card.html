@@ -1,0 +1,43 @@
+<div class="recipe-card" [class.is-cooking]="cooking">
+  <div class="recipe-image-wrap">
+    @if (imageUrl; as src) {
+      <img [src]="src" [alt]="recipe.name" />
+    } @else {
+      <div class="recipe-image-placeholder">
+        <lucide-icon [img]="icons.chef" [size]="52" />
+      </div>
+    }
+
+    <div class="recipe-actions">
+      <button class="card-action-btn details-btn" (click)="onDetails.emit()" title="View Details">
+        <lucide-icon [img]="icons.view" [size]="17" />
+      </button>
+      <button class="card-action-btn cook-btn" (click)="onCook.emit()" [disabled]="cooking" title="Cook this recipe">
+        @if (cooking) {
+          <lucide-icon class="spin-icon" [img]="icons.loader" [size]="17" />
+        } @else {
+          <lucide-icon [img]="icons.check" [size]="17" />
+        }
+      </button>
+      <button class="card-action-btn delete-btn" (click)="onDelete.emit()" title="Delete Recipe">
+        <lucide-icon [img]="icons.trash" [size]="17" />
+      </button>
+    </div>
+  </div>
+
+  <div class="recipe-body">
+    <h3>{{ recipe.name }}</h3>
+    <p class="recipe-ingredients">{{ ingredientNames || 'No ingredients listed' }}</p>
+    <div class="recipe-meta">
+      <span class="meta-item">
+        <lucide-icon [img]="icons.timer" [size]="15" /> {{ recipe.preparationTime || '—' }}
+      </span>
+      <span class="meta-item">
+        <lucide-icon [img]="icons.salad" [size]="15" /> {{ ingredientCount }} ingredients
+      </span>
+      <span class="meta-item">
+        <lucide-icon [img]="icons.users" [size]="15" /> {{ recipe.servings }} servings
+      </span>
+    </div>
+  </div>
+</div>

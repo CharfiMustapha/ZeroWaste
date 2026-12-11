@@ -1,0 +1,94 @@
+/* ---------- Bar ---------- */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 0;
+  transition: all var(--transition);
+  background: transparent;
+}
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  padding: 12px 0;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- Logo ---------- */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.logo-mark { width: 30px; height: 30px; }
+.logo-mark .stem   { fill: none; stroke: var(--primary-700); stroke-width: 3; stroke-linecap: round; }
+.logo-mark .leaf-a { fill: var(--primary-600); }
+.logo-mark .leaf-b { fill: var(--primary-300); }
+.logo-text { color: var(--neutral-900); }
+.logo-accent { color: var(--primary-600); }
+
+/* ---------- Links ---------- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-links > a:not(.btn) {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--neutral-700);
+  transition: color var(--transition);
+}
+.nav-links > a:not(.btn):hover,
+.nav-links > a.active {
+  color: var(--primary-600);
+}
+.nav-cta { padding: 10px 22px; }
+
+/* ---------- Mobile menu button ---------- */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle span {
+  width: 24px; height: 2px;
+  background: var(--neutral-800);
+  border-radius: 2px;
+  transition: all var(--transition);
+}
+.nav-toggle span.open:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-toggle span.open:nth-child(2) { opacity: 0; }
+.nav-toggle span.open:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: 0; right: 0;
+    width: 280px; height: 100vh;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--white);
+    padding: 80px 28px 28px;
+    box-shadow: var(--shadow-xl);
+    transform: translateX(100%);
+    transition: transform var(--transition);
+  }
+  .nav-links.open { transform: translateX(0); }
+  .nav-links > a:not(.btn) { font-size: 1.1rem; }
+  .nav-cta { width: 100%; }
+}

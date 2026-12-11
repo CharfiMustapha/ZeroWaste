@@ -1,0 +1,177 @@
+/* ---------- Layout ---------- */
+.auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ---------- Logo mark ---------- */
+.logo-mark { width: 30px; height: 30px; }
+.logo-mark .stem   { fill: none; stroke: var(--primary-200); stroke-width: 3; stroke-linecap: round; }
+.logo-mark .leaf-a { fill: var(--primary-300); }
+.logo-mark .leaf-b { fill: var(--white); }
+
+/* on the white form side (mobile logo) */
+.auth-mobile-logo .logo-mark .stem   { stroke: var(--primary-700); }
+.auth-mobile-logo .logo-mark .leaf-a { fill: var(--primary-600); }
+.auth-mobile-logo .logo-mark .leaf-b { fill: var(--primary-300); }
+
+/* ---------- Visual side ---------- */
+.auth-visual {
+  background: url('/hero-vegetables.jpg') center/cover;
+  position: relative;
+}
+.auth-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(20,83,45,0.85) 0%, rgba(22,101,52,0.75) 50%, rgba(22,163,74,0.65) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+}
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--white);
+}
+.auth-logo .accent { color: var(--primary-300); }
+.auth-visual-content { max-width: 420px; }
+.auth-visual-content h2 {
+  color: var(--white);
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.auth-visual-content p {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* ---------- Form side ---------- */
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--white);
+}
+.auth-form-wrap {
+  width: 100%;
+  max-width: 400px;
+}
+.auth-mobile-logo {
+  display: none;
+  margin-bottom: 32px;
+}
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+.auth-subtitle {
+  color: var(--neutral-500);
+  font-size: 0.95rem;
+  margin-bottom: 32px;
+}
+
+/* ---------- Fields ---------- */
+.form-field { margin-bottom: 22px; }
+.form-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--neutral-700);
+  margin-bottom: 8px;
+}
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-wrap input {
+  width: 100%;
+  padding: 13px 44px 13px 44px;
+  border: 2px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--neutral-800);
+  background: var(--neutral-50);
+  transition: all var(--transition);
+}
+.input-wrap input:focus {
+  outline: none;
+  border-color: var(--primary-400);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(34,197,94,0.1);
+}
+
+/* ---------- Icons (inline SVG, inherit color) ---------- */
+.input-icon,
+.toggle-pass svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--neutral-400);
+  pointer-events: none;
+  transition: color var(--transition);
+}
+.input-wrap:focus-within .input-icon { color: var(--primary-600); }
+
+.toggle-pass {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--neutral-400);
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition);
+}
+.toggle-pass:hover { color: var(--neutral-700); background: var(--neutral-100); }
+.toggle-pass:focus-visible { outline: 2px solid var(--primary-400); }
+
+/* ---------- Footer link ---------- */
+.auth-switch {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 0.95rem;
+  color: var(--neutral-600);
+}
+.auth-switch a {
+  color: var(--primary-600);
+  font-weight: 600;
+  transition: color var(--transition);
+}
+.auth-switch a:hover { color: var(--primary-700); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-visual { display: none; }
+  .auth-mobile-logo { display: block; }
+  .auth-form-side { padding-top: 100px; }
+}
+
+.form-error {
+  color: #dc2626;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}

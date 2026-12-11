@@ -1,0 +1,75 @@
+/* ---------- Layout ---------- */
+.footer {
+  background: var(--neutral-900);
+  color: var(--neutral-400);
+  padding-top: 64px;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+
+/* ---------- Brand ---------- */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.footer-logo .accent { color: var(--primary-400); }
+
+/* Logo mark (light colors for the dark background) */
+.logo-mark { width: 28px; height: 28px; }
+.logo-mark .stem   { fill: none; stroke: var(--primary-200); stroke-width: 3; stroke-linecap: round; }
+.logo-mark .leaf-a { fill: var(--primary-300); }
+.logo-mark .leaf-b { fill: var(--white); }
+
+.footer-brand p {
+  max-width: 340px;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+/* ---------- Link columns ---------- */
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.footer-col h4 {
+  color: var(--white);
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+.footer-col a {
+  display: block;
+  color: var(--neutral-400);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  transition: color var(--transition);
+}
+.footer-col a:hover { color: var(--primary-400); }
+
+/* ---------- Bottom bar ---------- */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 20px 0;
+}
+.footer-bottom p {
+  font-size: 0.85rem;
+  color: var(--neutral-500);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .footer-cols { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+@media (max-width: 480px) {
+  .footer-cols { grid-template-columns: 1fr 1fr; }
+}

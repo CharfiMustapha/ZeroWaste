@@ -1,0 +1,261 @@
+<app-navbar />
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <span class="hero-badge">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0" /><path d="M3.5 9h17M3.5 15h17" /><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" /></svg>
+        Join the movement against food waste
+      </span>
+      <h1>Stop wasting food. <span class="hero-highlight">Start saving smarter.</span></h1>
+      <p class="hero-desc">
+        ZeroWaste uses AI to track your food, predict what's about to expire,
+        and generate delicious recipes from what you already have. Reduce waste, save money, eat better.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/register" class="btn btn-primary btn-lg">Get Started Free</a>
+        <a routerLink="/login" class="btn btn-outline btn-lg">Login</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>1.3B</strong>
+          <span>Tons wasted yearly</span>
+        </div>
+        <div class="hero-stat">
+          <strong>33%</strong>
+          <span>Of all food produced</span>
+        </div>
+        <div class="hero-stat">
+          <strong>$1.5T</strong>
+          <span>Economic loss</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image-main">
+        <img src="hero-vegetables.jpg"
+             alt="Fresh vegetables arranged on a wooden surface" />
+      </div>
+      <div class="hero-card hero-card-1">
+        <svg class="icon card-icon card-icon-amber" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8Z" /></svg>
+        <div>
+          <strong>Expires in 2 days</strong>
+          <span>Spinach · Milk · Tomatoes</span>
+        </div>
+      </div>
+      <div class="hero-card hero-card-2">
+        <svg class="icon card-icon card-icon-green" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20v-4.4A4 4 0 0 1 7.6 7.7a4.5 4.5 0 0 1 8.8 0A4 4 0 0 1 17 15.6V20H7Z" /><path d="M7 17.5h10" /></svg>
+        <div>
+          <strong>Recipe suggestion</strong>
+          <span>Spinach &amp; tomato pasta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,30 1440,40 L1440,80 L0,80 Z" fill="#ffffff" /></svg>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9L11 3.5Z" /><path d="M18.5 15.5v4M16.5 17.5h4" /></svg>Features</span>
+      <h2 class="section-title">Everything you need to eliminate food waste</h2>
+      <p class="section-subtitle">Powerful tools designed to help you track, manage, and make the most of every ingredient in your kitchen.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-green"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="M4 7.5l8 4.5 8-4.5" /><path d="M12 12v9" /></svg></div>
+        <h3>Smart Inventory</h3>
+        <p>Manage your pantry and fridge inventory, track food expiration dates, and easily identify items that need to be used soon.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-amber"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9L11 3.5Z" /><path d="M18.5 15.5v4M16.5 17.5h4" /></svg></div>
+        <h3>AI Priority Analysis</h3>
+        <p>AI-powered food prioritization that assigns a priority level to each food item, helping you identify which ingredients should be used first.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-teal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20v-4.4A4 4 0 0 1 7.6 7.7a4.5 4.5 0 0 1 8.8 0A4 4 0 0 1 17 15.6V20H7Z" /><path d="M7 17.5h10" /></svg></div>
+        <h3>AI Recipe Generation</h3>
+        <p>Get personalized recipe suggestions based on what's in your kitchen with expiry urgency factored in.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-purple"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" /><path d="M8 8.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0" /><path d="m3.5 17 5-5 4 4 3-3 5.5 5.5" /></svg></div>
+        <h3>AI Recipe Visualization</h3>
+        <p>Bring your generated recipes to life with AI-generated images that give you a visual preview of each dish.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-coral"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.4l2.1 10.5h9.6L19 7.5H6.2" /><path d="M9 19.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0" /><path d="M16 19.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0" /></svg></div>
+        <h3>Automatic Ingredient Management</h3>
+        <p>When you choose to cook a recipe, automatically update your pantry quantities and identify any missing ingredients through a message.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feature-icon-blue"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16" /><path d="M8.5 16v-5" /><path d="M12.5 16V8" /><path d="M16.5 16v-3" /></svg></div>
+        <h3>Food Waste Analytics</h3>
+        <p>Analyze your food inventory through detailed dashboard statistics, track expiration dates, monitor waste and savings rates, and visualize your consumption trends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ANALYSIS -->
+<section id="ai" class="section ai-section">
+  <div class="container ai-inner">
+    <div class="ai-visual">
+      <div class="ai-image-wrap">
+        <img src="ai-ingredients.jpg"
+             alt="Overhead view of diverse cooking ingredients" />
+        <div class="ai-scan-overlay">
+          <div class="scan-item scan-urgent">
+            <span class="dot"></span>
+            <div>
+              <strong>Spinach</strong>
+              <span>Expires in 2 days</span>
+            </div>
+            <em>High</em>
+          </div>
+          <div class="scan-item scan-medium">
+            <span class="dot"></span>
+            <div>
+              <strong>Milk</strong>
+              <span>Expires in 4 days</span>
+            </div>
+            <em>Medium</em>
+          </div>
+          <div class="scan-item scan-low">
+            <span class="dot"></span>
+            <div>
+              <strong>Carrots</strong>
+              <span>Expires in 9 days</span>
+            </div>
+            <em>Low</em>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-content">
+      <span class="section-tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8Z" /></svg>AI-Powered</span>
+      <h2 class="section-title">AI that knows what to cook first</h2>
+      <p class="ai-desc">
+        Add your food items to your pantry and let ZeroWaste help you manage them smarter. AI analyzes your ingredients, assigns priority levels, and generates recipes based on your available food, helping you reduce waste and make better use of what you have.
+      </p>
+      <div class="ai-list">
+        <div class="ai-list-item">
+          <span class="check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+          <div><strong>Priority analysis:</strong> AI assigns priority levels to food items to help you identify which ingredients need attention first.</div>
+        </div>
+        <div class="ai-list-item">
+          <span class="check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+          <div><strong>AI-generated recipes:</strong> Discover recipes based on your available ingredients and prioritize food that needs to be used soon.</div>
+        </div>
+        <div class="ai-list-item">
+          <span class="check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+          <div><strong>Continuous learning:</strong> The more you use it, the better it understands your kitchen habits.</div>
+        </div>
+      </div>
+      <a routerLink="/register" class="btn btn-primary btn-lg">Try AI Analysis Free</a>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20v-4.4A4 4 0 0 1 7.6 7.7a4.5 4.5 0 0 1 8.8 0A4 4 0 0 1 17 15.6V20H7Z" /><path d="M7 17.5h10" /></svg>Smart Recipes</span>
+      <h2 class="section-title">Recipes generated from your ingredients</h2>
+      <p class="section-subtitle">No more staring at the fridge wondering what to cook. ZeroWaste creates recipes from exactly what you have.</p>
+    </div>
+    <div class="recipe-grid">
+      <div class="recipe-card">
+        <img src="recipe-stir-fry.jpg"
+             alt="Fresh sliced vegetables in a flat lay" />
+        <div class="recipe-body">
+          <h3>Garden Vegetable Stir Fry</h3>
+          <p>Uses: spinach, tomatoes, onions, garlic</p>
+          <div class="recipe-meta">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0" /><path d="M12 7v5l3 2" /></svg>
+            <span>20 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-card">
+        <img src="recipe-breakfast-bowl.jpg"
+             alt="Fresh asparagus, avocado, egg, tomato flat lay" />
+        <div class="recipe-body">
+          <h3>Avocado Egg Breakfast Bowl</h3>
+          <p>Uses: avocado, eggs, tomato, asparagus</p>
+          <div class="recipe-meta">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0" /><path d="M12 7v5l3 2" /></svg>
+            <span>15 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-card">
+        <img src="recipe-herb-roast.jpg"
+             alt="Fresh herbs and a chef knife on a wooden surface" />
+        <div class="recipe-body">
+          <h3>Herb Crusted Vegetable Roast</h3>
+          <p>Uses: carrots, potatoes, fresh herbs</p>
+          <div class="recipe-meta">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0" /><path d="M12 7v5l3 2" /></svg>
+            <span>35 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section impact-section">
+  <div class="container">
+    <div class="impact-card">
+      <div class="impact-content">
+        <span class="section-tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0" /><path d="M3.5 9h17M3.5 15h17" /><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" /></svg>Our Impact</span>
+        <h2 class="section-title">Every meal saved makes a difference</h2>
+        <p class="section-subtitle">Food waste isn't just about money, it's about the planet. Join us in making a difference.</p>
+        <div class="impact-stats">
+          <div class="impact-stat">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2.5 2.5 0 0 0 5 0V3" /><path d="M8.5 3v6" /><path d="M8.5 11.5V21" /><path d="M17 21V3c-2.5 1.5-3.5 4.5-3.5 8H17" /></svg>Make Food Count</h3>
+            <p>Use the ingredients you already have instead of letting them go to waste.</p>
+          </div>
+          <div class="impact-stat">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19.5C4.5 12 9 5 20 4c0 11-6 16.5-14.5 15.5Z" /><path d="M5 20c2-5 5-8 9-10" /></svg>Reduce Food Waste</h3>
+            <p>Prioritize food that needs attention and make better use of your pantry.</p>
+          </div>
+          <div class="impact-stat">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V7a2 2 0 0 1 2-2h12v3" /><path d="M4 8v9a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H4Z" /><path d="M15.5 13.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0" /></svg>Save More</h3>
+            <p>Make smarter shopping and cooking decisions to avoid unnecessary food expenses.</p>
+          </div>
+          <div class="impact-stat">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0" /><path d="M3.5 9h17M3.5 15h17" /><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" /></svg>Protect Our Planet</h3>
+            <p>Reduce the environmental impact associated with wasted food, one meal at a time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="impact-image">
+        <img src="impact-vegetables.jpg"
+             alt="Fresh vegetables with a recycle symbol on a burlap bag" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <h2>Ready to stop wasting food?</h2>
+      <p>Join ZeroWaste today and transform how you manage your kitchen. It's free to start.</p>
+      <div class="cta-actions">
+        <a routerLink="/register" class="btn btn-white btn-lg">Get Started Free</a>
+        <a routerLink="/login" class="btn btn-outline btn-lg cta-login">Login</a>
+      </div>
+    </div>
+  </div>
+</section>

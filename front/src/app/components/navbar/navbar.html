@@ -1,0 +1,32 @@
+<header class="navbar" [class.scrolled]="scrolled()">
+  <div class="container nav-inner">
+    <a routerLink="/" class="nav-logo">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="stem" d="M24 40V22" />
+        <path class="leaf-a" d="M24 28C14 28 9 22 9 14c9 0 15 4 15 14Z" />
+        <path class="leaf-b" d="M24 23C24 15 29 10 39 10c0 8-5 13-15 13Z" />
+      </svg>
+      <span class="logo-text">Zero<span class="logo-accent">Waste</span></span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      (click)="toggleMenu()"
+      aria-label="Toggle menu"
+      [attr.aria-expanded]="menuOpen()"
+    >
+      <span [class.open]="menuOpen()"></span>
+      <span [class.open]="menuOpen()"></span>
+      <span [class.open]="menuOpen()"></span>
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/" fragment="features" (click)="closeMenu()">Features</a>
+      <a routerLink="/" fragment="ai" (click)="closeMenu()">AI Analysis</a>
+      <a routerLink="/" fragment="recipes" (click)="closeMenu()">Recipes</a>
+      <a routerLink="/login" class="nav-login" (click)="closeMenu()">Login</a>
+      <a routerLink="/register" class="btn btn-primary nav-cta" (click)="closeMenu()">Get Started</a>
+    </nav>
+  </div>
+</header>

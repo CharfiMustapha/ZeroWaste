@@ -1,0 +1,166 @@
+<div class="dashboard-layout">
+  <app-dashboard-sidebar [mobileOpen]="mobileOpen()" (navClose)="closeMobile()" />
+  <div class="dashboard-main">
+    <app-dashboard-mobile-topbar title="Recipe Details" (menuOpen)="openMobile()" />
+
+    <div class="dashboard-content">
+      <!-- TOP NAV BAR -->
+      <div class="detail-nav">
+        <button class="btn-outline" (click)="goBack()">
+          <lucide-icon [img]="icons.back" [size]="18" /> Back to Recipes
+        </button>
+        @if (!loading() && recipe()) {
+          <div class="nav-actions">
+            <button class="btn-primary" (click)="cook()" [disabled]="cooking()">
+              @if (cooking()) {
+                <lucide-icon class="spin-icon" [img]="icons.loader" [size]="18" /> Cooking...
+              } @else {
+                <lucide-icon [img]="icons.pot" [size]="18" /> Cook this recipe
+              }
+            </button>
+            <button class="btn-delete-outline" (click)="confirmDelete()">
+              <lucide-icon [img]="icons.trash" [size]="18" /> Delete Recipe
+            </button>
+          </div>
+        }
+      </div>
+
+      <!-- LOADING STATE -->
+      @if (loading()) {
+        <div class="state-container">
+          <div class="ai-spinner"></div>
+          <p class="state-title">Loading recipe...</p>
+          <span class="state-sub">Fetching recipe details and instructions</span>
+        </div>
+      }
+
+      <!-- RECIPE NOT FOUND -->
+      @else if (notFound()) {
+        <div class="state-container empty">
+          <span class="state-icon"><lucide-icon [img]="icons.empty" [size]="40" /></span>
+          <p class="state-title">Recipe not found</p>
+          <span class="state-sub">This recipe may have been deleted or doesn't exist.</span>
+          <button class="btn-primary" (click)="goBack()">
+            <lucide-icon [img]="icons.back" [size]="18" /> Back to Recipes
+          </button>
+        </div>
+      }
+
+      <!-- RECIPE DETAIL -->
+      @else if (recipe(); as r) {
+        <!-- HERO -->
+        <div class="hero-section">
+          @if (image(); as src) {
+            <img [src]="src" [alt]="r.name" class="hero-image" />
+          } @else {
+            <div class="hero-placeholder"><lucide-icon [img]="icons.chef" [size]="80" /></div>
+          }
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-badge">
+              <lucide-icon [img]="icons.sparkles" [size]="14" /> AI generated
+            </span>
+            <h1>{{ r.name }}</h1>
+          </div>
+        </div>
+
+        <!-- FEEDBACK -->
+        @if (cookMessage(); as msg) {
+          <div class="cook-banner" [class]="msg.type">
+            <lucide-icon [img]="msg.type === 'success' ? icons.success : icons.alert" [size]="18" />
+            <span>{{ msg.text }}</span>
+            <button (click)="cookMessage.set(null)" aria-label="Dismiss">
+              <lucide-icon [img]="icons.close" [size]="16" />
+            </button>
+          </div>
+        }
+
+        <!-- INFO CARDS -->
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="info-icon"><lucide-icon [img]="icons.timer" [size]="22" /></span>
+            <div class="info-body">
+              <span class="info-label">Preparation Time</span>
+              <strong>{{ r.preparationTime || '—' }}</strong>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon"><lucide-icon [img]="icons.users" [size]="22" /></span>
+            <div class="info-body">
+              <span class="info-label">Servings</span>
+              <strong>{{ r.servings }}</strong>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon"><lucide-icon [img]="icons.salad" [size]="22" /></span>
+            <div class="info-body">
+              <span class="info-label">Ingredients</span>
+              <strong>{{ r.ingredients.length }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- INGREDIENTS & INSTRUCTIONS -->
+        <div class="detail-columns">
+          <div class="detail-col">
+            <h2 class="col-title">
+              <span class="col-icon"><lucide-icon [img]="icons.salad" [size]="18" /></span> Ingredients
+            </h2>
+            <div class="ingredient-list">
+              @for (ing of r.ingredients; track ing.id ?? ing.name) {
+                <div class="ingredient-row">
+                  <span class="ingredient-name">{{ ing.name }}</span>
+                  <span class="ingredient-qty">{{ ing.quantity }} {{ unitLabel(ing.unit) }}</span>
+                </div>
+              } @empty {
+                <div class="ingredient-row"><span class="ingredient-name">No ingredients listed.</span></div>
+              }
+            </div>
+          </div>
+
+          <div class="detail-col">
+            <h2 class="col-title">
+              <span class="col-icon"><lucide-icon [img]="icons.steps" [size]="18" /></span> Instructions
+            </h2>
+            <div class="steps-list">
+              @for (step of steps(); track $index) {
+                <div class="step-row">
+                  <span class="step-number">{{ $index + 1 }}</span>
+                  <p class="step-text">{{ step }}</p>
+                </div>
+              } @empty {
+                <div class="step-row"><p class="step-text">No instructions available.</p></div>
+              }
+            </div>
+          </div>
+        </div>
+
+      }
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRMATION -->
+@if (showDeleteModal()) {
+  <div class="modal-backdrop" (click)="cancelDelete()">
+    <div class="modal modal-sm" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Delete Recipe</h2>
+        <button class="modal-close" (click)="cancelDelete()">
+          <lucide-icon [img]="icons.close" [size]="16" />
+        </button>
+      </div>
+      <div class="confirm-body">
+        <span class="confirm-icon"><lucide-icon [img]="icons.trash" [size]="28" /></span>
+        <p>Are you sure you want to delete <strong>{{ recipe()?.name }}</strong>?</p>
+        <span class="confirm-sub">This recipe will be permanently removed.</span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" (click)="cancelDelete()">Cancel</button>
+        <button type="button" class="btn-delete" (click)="executeDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,138 @@
+<div class="dashboard-layout">
+  <app-dashboard-sidebar [mobileOpen]="mobileOpen()" (navClose)="closeMobile()" />
+  <div class="dashboard-main">
+    <app-dashboard-mobile-topbar title="Recipes" (menuOpen)="openMobile()" />
+
+    <div class="dashboard-content">
+      <!-- HEADER -->
+      <div class="page-header">
+        <div>
+          <h1>Recipes</h1>
+          <p>AI-generated recipes based on your pantry items. Use them before they expire.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-ai" (click)="generateNewRecipe()" [disabled]="recipeService.generating()">
+            @if (recipeService.generating()) {
+              <lucide-icon class="spin-icon" [img]="icons.loader" [size]="18" /> Generating...
+            } @else {
+              <lucide-icon [img]="icons.sparkles" [size]="18" /> Generate New Recipe
+            }
+          </button>
+        </div>
+      </div>
+
+      <!-- ERROR -->
+      @if (recipeService.error()) {
+        <div class="error-banner">
+          <lucide-icon [img]="icons.alert" [size]="18" />
+          <span>{{ recipeService.error() }}</span>
+          <button (click)="recipeService.error.set(null)" aria-label="Dismiss">
+            <lucide-icon [img]="icons.close" [size]="16" />
+          </button>
+        </div>
+      }
+
+      <!-- COOK RESULT -->
+      @if (cookMessage(); as msg) {
+        <div class="cook-banner" [class]="msg.type">
+          <lucide-icon [img]="msg.type === 'success' ? icons.success : icons.alert" [size]="18" />
+          <span>{{ msg.text }}</span>
+          <button (click)="cookMessage.set(null)" aria-label="Dismiss">
+            <lucide-icon [img]="icons.close" [size]="16" />
+          </button>
+        </div>
+      }
+
+      <!-- SUMMARY STATS -->
+      <div class="recipe-stats">
+        <div class="rs-card">
+          <span class="rs-icon"><lucide-icon [img]="icons.chef" [size]="20" /></span>
+          <div><strong>{{ recipeService.totalRecipes() }}</strong><span>Total Recipes</span></div>
+        </div>
+        <div class="rs-card rs-ingredients">
+          <span class="rs-icon"><lucide-icon [img]="icons.salad" [size]="20" /></span>
+          <div><strong>{{ recipeService.totalIngredients() }}</strong><span>Ingredients Used</span></div>
+        </div>
+      </div>
+
+      <!-- LOADING (first load) -->
+      @if (recipeService.loading()) {
+        <div class="state-container">
+          <div class="ai-spinner"></div>
+          <p class="state-title">Loading your recipes...</p>
+        </div>
+      }
+
+      <!-- GENERATING (no recipes yet) -->
+      @else if (recipeService.generating() && recipeService.recipes().length === 0) {
+        <div class="state-container">
+          <div class="ai-spinner"></div>
+          <p class="state-title">Generating your recipe...</p>
+          <span class="state-sub">AI is analyzing your pantry and creating a personalized recipe</span>
+        </div>
+      }
+
+      <!-- EMPTY STATE -->
+      @else if (recipeService.recipes().length === 0) {
+        <div class="state-container empty">
+          <span class="state-icon"><lucide-icon [img]="icons.pot" [size]="44" /></span>
+          <p class="state-title">No recipes yet</p>
+          <span class="state-sub">Click "Generate New Recipe" to let AI create a meal from your pantry items.</span>
+          <button class="btn btn-primary btn-with-icon" (click)="generateNewRecipe()">
+            <lucide-icon [img]="icons.sparkles" [size]="18" /> Generate Your First Recipe
+          </button>
+        </div>
+      }
+
+      <!-- RECIPE GRID -->
+      @else {
+        <div class="recipe-grid">
+          @for (recipe of recipeService.recipes(); track recipe.id) {
+            <app-recipe-card
+              [recipe]="recipe"
+              [cooking]="cookingId() === recipe.id"
+              (onDetails)="viewDetails(recipe)"
+              (onCook)="cook(recipe)"
+              (onDelete)="confirmDelete(recipe)"
+            />
+          }
+        </div>
+      }
+
+      <!-- GENERATING OVERLAY (when recipes already exist) -->
+      @if (recipeService.generating() && recipeService.recipes().length > 0) {
+        <div class="generating-overlay">
+          <div class="generating-card">
+            <div class="ai-spinner"></div>
+            <p>Generating new recipe...</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRMATION -->
+@if (deleteTarget()) {
+  <div class="modal-backdrop" (click)="cancelDelete()">
+    <div class="modal modal-sm" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Delete Recipe</h2>
+        <button class="modal-close" (click)="cancelDelete()">
+          <lucide-icon [img]="icons.close" [size]="16" />
+        </button>
+      </div>
+      <div class="confirm-body">
+        <span class="confirm-icon"><lucide-icon [img]="icons.trash" [size]="28" /></span>
+        <p>Are you sure you want to delete <strong>{{ deleteTarget()!.name }}</strong>?</p>
+        <span class="confirm-sub">This recipe will be permanently removed.</span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" (click)="cancelDelete()">Cancel</button>
+        <button type="button" class="btn-delete" (click)="executeDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

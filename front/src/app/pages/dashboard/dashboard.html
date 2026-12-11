@@ -1,0 +1,246 @@
+<div class="dashboard-layout">
+  <app-dashboard-sidebar [mobileOpen]="mobileOpen()" (navClose)="closeMobile()" />
+
+  <div class="dashboard-main">
+    <app-dashboard-mobile-topbar title="Dashboard" (menuOpen)="openMobile()" />
+
+    <div class="dashboard-content">
+
+      @if (error()) {
+        <div class="state-card state-error">
+          <p>{{ error() }}</p>
+          <button type="button" class="retry-btn" (click)="load()">Try again</button>
+        </div>
+      } @else if (loading() && !stats()) {
+        <div class="state-card">Loading your dashboard…</div>
+      }
+
+      @if (stats(); as s) {
+
+        <!-- BANNER -->
+        <section class="hero" aria-label="Main message">
+          <div class="hero-big">{{ s.hero.itemsToUseSoon }}</div>
+          <div class="hero-text">
+            <strong>
+              {{ plural(s.hero.itemsToUseSoon, 'item needs', 'items need') }} to be used in the next 48 hours
+            </strong>
+            <span>{{ heroMessage(s.hero) }}</span>
+          </div>
+          <div class="hero-mini">
+            <div>
+              <strong>{{ s.hero.wasteRate }}%</strong>
+              <span>Waste rate</span>
+            </div>
+            <div>
+              <strong>{{ s.hero.saveRate }}%</strong>
+              <span>Save rate</span>
+            </div>
+            <div>
+              <strong>{{ s.hero.noWasteStreakDays }} {{ plural(s.hero.noWasteStreakDays, 'day', 'days') }}</strong>
+              <span>No-waste streak</span>
+            </div>
+          </div>
+        </section>
+
+                <!-- STAT CARDS -->
+        <div class="stats-grid">
+          <div class="stat-card stat-total">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7.5 4.27 9 5.15" />
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5" />
+                <path d="M12 22V12" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Items in stock</span>
+              <strong class="stat-value">{{ s.overview.totalActive }}</strong>
+            </div>
+          </div>
+
+          <div class="stat-card stat-urgent">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Urgent and high items</span>
+              <strong class="stat-value">{{ s.overview.urgent + s.overview.high }}</strong>
+              <span class="stat-sub">{{ s.overview.urgent }} urgent · {{ s.overview.high }} high</span>
+            </div>
+          </div>
+
+          <div class="stat-card stat-week">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 22h14" />
+                <path d="M5 2h14" />
+                <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+                <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Expiring in 7 days</span>
+              <strong class="stat-value">{{ s.overview.expiringIn7Days }}</strong>
+            </div>
+          </div>
+
+          <div class="stat-card stat-expired">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18" />
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                <line x1="10" x2="10" y1="11" y2="17" />
+                <line x1="14" x2="14" y1="11" y2="17" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Already expired</span>
+              <strong class="stat-value">{{ s.overview.expired }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- DONUT + TIMELINE -->
+        <div class="row-two">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Priority distribution</h2>
+                <p>How your items are ranked by the analysis agent</p>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <svg class="donut" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Items by priority">
+                <circle cx="80" cy="80" r="60" class="donut-track" />
+                @for (seg of donut().segments; track seg.key) {
+                  <circle
+                    cx="80" cy="80" r="60"
+                    [attr.class]="'seg seg-' + seg.key"
+                    [attr.stroke-dasharray]="seg.dash"
+                    [attr.stroke-dashoffset]="seg.offset"
+                    transform="rotate(-90 80 80)" />
+                }
+                <text x="80" y="86" text-anchor="middle" class="donut-total">{{ donut().total }}</text>
+              </svg>
+              <ul class="legend">
+                @for (p of donut().parts; track p.key) {
+                  <li>
+                    <span class="legend-dot" [attr.class]="'legend-dot dot-' + p.key"></span>
+                    {{ p.label }} <strong>{{ p.value }}</strong>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Items expiring per day</h2>
+                <p>Next 7 days</p>
+              </div>
+            </div>
+            <div class="bars">
+              @for (b of timeline(); track b.date) {
+                <div class="bar-col">
+                  <em>{{ b.count }}</em>
+                  <i [attr.class]="'bar-fill tone-' + b.tone" [style.height.px]="b.height"></i>
+                  <span>{{ b.label }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- AT RISK + RECIPES -->
+        <div class="row-two row-wide">
+          <div class="panel" id="pantry">
+            <div class="panel-header">
+              <div>
+                <h2>At-risk items</h2>
+                <p>Urgent and high items, soonest first</p>
+              </div>
+              <a routerLink="/dashboard/pantry" class="view-all">View Pantry</a>
+            </div>
+
+            <div class="food-list">
+              @for (item of s.atRiskItems; track item.id) {
+                <div class="food-row" [class.row-urgent]="item.priority === 'URGENT'">
+                  <div class="food-details">
+                    <strong>{{ item.name }}</strong>
+                    <span class="food-category">{{ item.quantity }} {{ unitLabel(item.unit) }}</span>
+                  </div>
+                  <div class="food-expiry">
+                    <span class="expiry-days" [attr.class]="'expiry-days ' + priorityClass(item.priority)">
+                      {{ daysLabel(item.daysLeft) }}
+                    </span>
+                    <span class="expiry-date">{{ formatDate(item.expirationDate) }}</span>
+                  </div>
+                  <span class="priority-badge" [attr.class]="'priority-badge ' + priorityClass(item.priority)">
+                    {{ item.priority }}
+                  </span>
+                </div>
+              } @empty {
+                <p class="empty">Nothing urgent right now. Your pantry is under control.</p>
+              }
+            </div>
+          </div>
+
+          <div class="panel" id="recipes">
+            <div class="panel-header">
+              <div>
+                <h2>Recipes generated</h2>
+                <p>Created by the recipe agent</p>
+              </div>
+              <a routerLink="/dashboard/recipes" class="view-all">View recipes</a>
+            </div>
+
+            <div class="recipes-total">{{ s.totalRecipes }}</div>
+
+            <h3 class="sub-title">Most used food items</h3>
+            <ul class="ingredient-list">
+              @for (ing of ingredients(); track ing.name) {
+                <li>
+                  <div class="ingredient-head">
+                    <span class="ingredient-name">{{ ing.name }}</span>
+                    <span class="ingredient-count">{{ ing.recipes }} {{ plural(ing.recipes, 'recipe', 'recipes') }}</span>
+                  </div>
+                  <div class="ingredient-track"><div class="ingredient-fill" [style.width.%]="ing.pct"></div></div>
+                </li>
+              } @empty {
+                <li class="empty">No food items used in recipes yet.</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <!-- WASTE TREND -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Waste trend</h2>
+              <p>Items wasted per week, last 6 weeks</p>
+            </div>
+          </div>
+          @if (trend(); as t) {
+            <svg class="trend-svg" viewBox="0 0 400 150" role="img" aria-label="Items wasted per week">
+              <line x1="20" y1="120" x2="390" y2="120" class="trend-axis" />
+              <polyline class="trend-line" [attr.points]="t.line" />
+              @for (p of t.pts; track p.label) {
+                <circle class="trend-dot" [attr.cx]="p.x" [attr.cy]="p.y" r="4" />
+                <text class="trend-value" [attr.x]="p.x" [attr.y]="p.y - 9" text-anchor="middle">{{ p.count }}</text>
+                <text class="trend-label" [attr.x]="p.x" y="140" text-anchor="middle">{{ p.label }}</text>
+              }
+            </svg>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

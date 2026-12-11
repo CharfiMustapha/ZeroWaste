@@ -1,0 +1,63 @@
+<aside class="sidebar" [class.open]="mobileOpen">
+  <div class="sidebar-top">
+    <a routerLink="/dashboard" class="sidebar-logo">
+  <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+    <path class="stem"   d="M24 40V22" />
+    <path class="leaf-a" d="M24 28C14 28 9 22 9 14c9 0 15 4 15 14Z" />
+    <path class="leaf-b" d="M24 23C24 15 29 10 39 10c0 8-5 13-15 13Z" />
+  </svg>
+  <span>Zero<span class="logo-accent">Waste</span></span>
+</a>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="navClose.emit()">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="7" height="9" x="3" y="3" rx="1" />
+          <rect width="7" height="5" x="14" y="3" rx="1" />
+          <rect width="7" height="9" x="14" y="12" rx="1" />
+          <rect width="7" height="5" x="3" y="16" rx="1" />
+        </svg>
+        Dashboard
+      </a>
+
+      <a routerLink="/dashboard/pantry" routerLinkActive="active" (click)="navClose.emit()">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m7.5 4.27 9 5.15" />
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+          <path d="m3.3 7 8.7 5 8.7-5" />
+          <path d="M12 22V12" />
+        </svg>
+        My Pantry
+      </a>
+
+      <a routerLink="/dashboard/recipes" routerLinkActive="active" (click)="navClose.emit()">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
+          <path d="M6 17h12" />
+        </svg>
+        Recipes
+      </a>
+    </nav>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-user">
+      <div class="user-avatar">{{ initials() }}</div>
+      <div class="user-info">
+        <strong>{{ fullName() || 'User' }}</strong>
+        <span>{{ email() }}</span>
+      </div>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <path d="m16 17 5-5-5-5" />
+        <path d="M21 12H9" />
+      </svg>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" [class.visible]="mobileOpen" (click)="navClose.emit()"></div>

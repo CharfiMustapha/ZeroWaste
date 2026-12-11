@@ -1,0 +1,185 @@
+<div class="auth-page">
+  <!-- Visual side -->
+  <div class="auth-visual">
+    <div class="auth-visual-overlay">
+      <a routerLink="/" class="auth-logo">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path class="stem" d="M24 40V22" />
+          <path class="leaf-a" d="M24 28C14 28 9 22 9 14c9 0 15 4 15 14Z" />
+          <path class="leaf-b" d="M24 23C24 15 29 10 39 10c0 8-5 13-15 13Z" />
+        </svg>
+        <span>Zero<span class="accent">Waste</span></span>
+      </a>
+      <div class="auth-visual-content">
+        <h2>Join thousands reducing food waste</h2>
+        <p>Create your free account and let AI help you track ingredients, reduce waste, and cook smarter every day.</p>
+        <ul class="auth-benefits">
+          <li>
+            <span class="benefit-check">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            </span>
+            AI-powered expiration tracking
+          </li>
+          <li>
+            <span class="benefit-check">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            </span>
+            Smart recipe generation
+          </li>
+          <li>
+            <span class="benefit-check">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            </span>
+            Waste analytics &amp; insights
+          </li>
+          <li>
+            <span class="benefit-check">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            </span>
+            Free to get started
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form side -->
+  <div class="auth-form-side">
+    <div class="auth-form-wrap">
+      <div class="auth-mobile-logo">
+        <a routerLink="/" class="auth-logo">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path class="stem" d="M24 40V22" />
+            <path class="leaf-a" d="M24 28C14 28 9 22 9 14c9 0 15 4 15 14Z" />
+            <path class="leaf-b" d="M24 23C24 15 29 10 39 10c0 8-5 13-15 13Z" />
+          </svg>
+          <span>Zero<span class="accent">Waste</span></span>
+        </a>
+      </div>
+
+      <h1>Create your account</h1>
+      <p class="auth-subtitle">Get started in seconds</p>
+
+      <form #form="ngForm" (ngSubmit)="onSubmit(form)" class="auth-form">
+        <!-- Full name -->
+        <div class="form-field">
+          <label for="fullName">Full Name</label>
+          <div class="input-wrap">
+            <!-- User icon -->
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.8" />
+              <path d="M4.5 20c.6-3.6 3.7-5.5 7.5-5.5s6.9 1.9 7.5 5.5" />
+            </svg>
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              placeholder="Full Name"
+              autocomplete="name"
+              [(ngModel)]="fullName"
+              required
+              #fullNameModel="ngModel"
+            />
+          </div>
+          <span class="field-error" [class.visible]="submitted() && fullNameModel.invalid">
+            Please enter your full name
+          </span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <div class="input-wrap">
+            <!-- Mail icon -->
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <path d="m3.5 7 8.5 6 8.5-6" />
+            </svg>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              [(ngModel)]="email"
+              required
+              email
+              #emailModel="ngModel"
+            />
+          </div>
+          <span class="field-error" [class.visible]="submitted() && emailModel.invalid">
+            Please enter a valid email address
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <!-- Lock icon -->
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+              <circle cx="12" cy="15.5" r="1" />
+            </svg>
+            <input
+              id="password"
+              name="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              [(ngModel)]="password"
+              required
+              minlength="6"
+              #passwordModel="ngModel"
+            />
+            <button
+              type="button"
+              class="toggle-pass"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            >
+              @if (showPassword()) {
+                <!-- Eye-off icon -->
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10.7 5.1A9.8 9.8 0 0 1 12 5c5.5 0 9 5.5 9 7a8.7 8.7 0 0 1-2.2 3.2" />
+                  <path d="M6.6 6.6C4.3 8 3 10.5 3 12c0 1.5 3.5 7 9 7a9.4 9.4 0 0 0 4.4-1.1" />
+                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                  <path d="m3 3 18 18" />
+                </svg>
+              } @else {
+                <!-- Eye icon -->
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12c0-1.5 3.5-7 9-7s9 5.5 9 7-3.5 7-9 7-9-5.5-9-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              }
+            </button>
+          </div>
+
+          <span class="field-error" [class.visible]="submitted() && passwordModel.invalid">
+            Password must be at least 6 characters
+          </span>
+        </div>
+
+        <!-- Server error -->
+        @if (errorMessage()) {
+          <div class="field-error visible" role="alert">{{ errorMessage() }}</div>
+        }
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-block btn-lg submit-btn"
+          [disabled]="loading()"
+        >
+          {{ loading() ? 'Creating account...' : 'Create Account' }}
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
